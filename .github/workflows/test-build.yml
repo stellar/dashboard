@@ -38,8 +38,13 @@ jobs:
       - name: Run linter
         run: npx eslint backend/ --ext .ts
 
-      - name: Run tests
-        run: npm test
+      - name: Run unit tests
+        run: npm run test:unit
+        env:
+          DEV: true
+
+      - name: Run integration tests
+        run: npm run test:integration
         env:
           DEV: true
 
