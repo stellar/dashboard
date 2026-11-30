@@ -1,4 +1,5 @@
 import chai from "chai";
+import { Horizon } from "@stellar/stellar-sdk";
 import { redisClient } from "../../../backend/redis";
 import { updateCache, catchup, LedgerRecord } from "../../../backend/ledgers";
 const v1 = require("../../../backend/lumens");
@@ -224,12 +225,25 @@ describe("ledgers", function () {
       await redisClient.set(REDIS_LEDGER_KEY_TEST, "[]");
       await redisClient.set(REDIS_PAGING_TOKEN_KEY_TEST, "10");
 
-      await catchup(
-        REDIS_LEDGER_KEY_TEST,
-        "now",
-        REDIS_PAGING_TOKEN_KEY_TEST,
-        0,
-      );
+      // Once caught up, Horizon returns an empty page. Stub it: live pubnet
+      // closes a ledger every ~5s, so a real call can return one mid-test.
+      const originalLedgers = Horizon.Server.prototype.ledgers;
+      const emptyPage = { call: async () => ({ records: [] }) };
+      Horizon.Server.prototype.ledgers = function () {
+        return {
+          cursor: () => ({ limit: () => emptyPage }),
+        } as unknown as ReturnType<typeof originalLedgers>;
+      };
+      try {
+        await catchup(
+          REDIS_LEDGER_KEY_TEST,
+          "now",
+          REDIS_PAGING_TOKEN_KEY_TEST,
+          0,
+        );
+      } finally {
+        Horizon.Server.prototype.ledgers = originalLedgers;
+      }
 
       const cachedLedgers = await redisClient.get(REDIS_LEDGER_KEY_TEST);
       const cachedPagingToken = await redisClient.get(
