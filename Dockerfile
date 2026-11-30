@@ -20,6 +20,9 @@ RUN node_modules/typescript/bin/tsc
 # Copy common directory to dist for runtime access
 RUN cp -r common dist/
 
+# Remove build-only dev dependencies (vite, esbuild, tsc, ...) from the runtime image
+RUN npm prune --omit=dev --legacy-peer-deps
+
 # Change working directory to dist for runtime
 WORKDIR /app/src/dist
 
