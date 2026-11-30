@@ -16,6 +16,8 @@
     "dev:full": "concurrently \"npm run dev\" \"npm run dev:backend\"",
     "lint:prettier": "prettier --config --write '**/*.js'",
     "test": "DEV=true mocha -r ts-node/register './test/**/*.ts' --exit",
+    "test:unit": "DEV=true mocha -r ts-node/register './test/tests/unit/**/*.ts' --exit",
+    "test:integration": "DEV=true mocha -r ts-node/register './test/tests/integration/**/*.ts' --exit",
     "start:backend": "UPDATE_DATA=true DEV=true ts-node backend/app.ts",
     "prepare": "husky install",
     "pre-commit": "lint-staged"
