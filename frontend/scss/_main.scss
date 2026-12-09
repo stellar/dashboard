@@ -407,3 +407,101 @@ ul.incidents {
     line-height: 20px;
   }
 }
+
+.pq-stages {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+
+  @media only screen and (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.pq-stage {
+  flex: 1;
+  padding: 12px;
+  border-top: 4px solid #bdbdbd;
+  background-color: #fafafa;
+
+  &.pq-live {
+    border-top-color: #4caf50;
+  }
+
+  &.pq-next {
+    border-top-color: #2196f3;
+  }
+}
+
+.pq-stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8em;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.pq-badge {
+  padding: 1px 8px;
+  border-radius: 10px;
+  color: white;
+  background-color: #bdbdbd;
+
+  .pq-live & {
+    background-color: #4caf50;
+  }
+
+  .pq-next & {
+    background-color: #2196f3;
+  }
+}
+
+.pq-stage-title {
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.pq-stage-target {
+  font-size: 0.8em;
+  color: #666;
+}
+
+.pq-progress {
+  height: 6px;
+  margin-top: 8px;
+  background-color: #e0e0e0;
+}
+
+.pq-progress-bar {
+  height: 100%;
+  background-color: #4caf50;
+}
+
+.pq-progress-label {
+  font-size: 0.75em;
+  color: #999;
+  margin-top: 2px;
+}
+
+.pq-milestones {
+  list-style: none;
+  padding-left: 0;
+  margin: 8px 0 0 0;
+  font-size: 0.85em;
+
+  li::before {
+    content: "\25CB";
+    margin-right: 6px;
+    color: #bdbdbd;
+  }
+
+  li.done::before {
+    content: "\2713";
+    color: #4caf50;
+  }
+}
+
+.pq-sources {
+  margin-top: 10px;
+}
