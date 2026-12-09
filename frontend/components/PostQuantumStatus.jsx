@@ -10,7 +10,7 @@ const stages = [
     target: "2026",
     milestones: [
       {
-        label: "ML-DSA signature verification in Soroban (CAP-87)",
+        label: "ML-DSA signature verification in contracts (CAP-87)",
         done: true,
       },
       { label: "Protocol 30 live on Mainnet (Nov 2026)", done: true },
@@ -21,13 +21,14 @@ const stages = [
     status: "Next",
     target: "Q1 2027",
     milestones: [
+      { label: "CAP and critical SEPs accepted", done: false },
       {
-        label: "Classic accounts add a quantum-safe signer via set_options",
+        label: "Classic accounts quantum-safe signer",
         done: false,
       },
       { label: "Hybrid ML-DSA + Ed25519 signing", done: false },
       {
-        label: "Wallets, SDKs, anchors and SEPs support quantum-safe keys",
+        label: "Wallets, SDKs and anchors ready",
         done: false,
       },
     ],
@@ -38,15 +39,15 @@ const stages = [
     target: "Ready Q2 2027",
     milestones: [
       {
-        label: "Community discussion on recovering dormant accounts",
+        label: "Recovering dormant accounts",
         done: false,
       },
       {
-        label: "Ready to stop accepting Ed25519 for new transactions",
+        label: "Ready to stop accepting Ed25519",
         done: false,
       },
       {
-        label: "Activation, timed to quantum computing progress",
+        label: "Activation, timed to quantum progress",
         done: false,
       },
     ],
