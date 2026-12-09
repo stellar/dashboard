@@ -19,6 +19,7 @@ import LumensCirculating from "./LumensCirculating.jsx";
 import LumensNonCirculating from "./LumensNonCirculating.jsx";
 import RecentOperations from "./RecentOperations.jsx";
 import TotalCoins from "./TotalCoins.jsx";
+import PostQuantumStatus from "./PostQuantumStatus.jsx";
 import { LIVE_NEW_LEDGER, TEST_NEW_LEDGER } from "../events";
 import { setTimeOffset } from "../common/time";
 import { ScheduledMaintenance } from "./ScheduledMaintenance.jsx";
@@ -249,6 +250,11 @@ export default class App extends React.Component {
           </h1>
         ) : null}
         <div id="main" className="mui-container-fluid">
+          <section>
+            <h1>Post-quantum status</h1>
+            <PostQuantumStatus />
+          </section>
+
           <section>
             <h1>Live network status</h1>
             <div className="row">
